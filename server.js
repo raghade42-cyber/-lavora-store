@@ -13,7 +13,7 @@ const supabase = supabaseUrl && supabaseKey
     })
   : null;
 const app = express();
-
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
