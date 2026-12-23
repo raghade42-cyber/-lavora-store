@@ -1,13 +1,36 @@
-// Prototype only: actual SHEIN cart parsing and secure admin settings are not connected yet.
-const usdInput = document.getElementById('usd');
-const iqdOutput = document.getElementById('iqd');
-const DEMO_EXCHANGE_RATE = 1450; // Replace with secure admin-managed setting before launch.
-usdInput.addEventListener('input', () => {
+const usdInput = document.getElementById("usd");
+const iqdOutput = document.getElementById("iqd");
+const checkBtn = document.getElementById("checkBtn");
+
+const SERVER_URL = "https://lavora-store-production.up.railway.app";
+
+usdInput.addEventListener("input", () => {
   const amount = Math.max(0, Number(usdInput.value) || 0);
-  iqdOutput.textContent = Math.round(amount * DEMO_EXCHANGE_RATE).toLocaleString('en-US') + ' د.ع';
+  iqdOutput.textContent = Math.round(amount * 1450).toLocaleString("en-US") + " د.ع";
 });
-document.getElementById('checkBtn').addEventListener('click', () => {
-  const link = document.getElementById('cartLink').value.trim();
-  if (!link) { alert('الصقي رابط مشاركة سلة شي إن أولاً.'); return; }
-  alert('تم استلام الرابط في النموذج التجريبي. ربط قراءة سلة شي إن يحتاج إعداد الخادم واختبار الرابط قبل تفعيل الطلبات.');
+
+checkBtn.addEventListener("click", async () => {
+  const link = document.getElementById("cartLink").value.trim();
+
+  if (!link) {
+    alert("الصقي رابط مشاركة السلة أولاً.");
+    return;
+  }
+
+  try {
+    const response = await fetch(`${SERVER_URL}/shein`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ url: link })
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+
+  } catch (err) {
+    alert("تعذر الاتصال بالخادم.");
+  }
 });
