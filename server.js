@@ -1,18 +1,8 @@
 const express = require("express");
-const { createClient } = require("@supabase/supabase-js");
+const cors = require("cors");
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SECRET_KEY;
-
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey, {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false
-      }
-    })
-  : null;
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 
